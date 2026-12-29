@@ -1,9 +1,9 @@
 #include <stdint.h>
 #include <stdio.h>
-#include "debug.h"
-#include "chunk.h"
-#include "value.h"
-#include "object.h"
+#include "../include/debug.h"
+#include "../include/chunk.h"
+#include "../include/value.h"
+#include "../include/object.h"
 
 void disassembleChunk(Chunk *chunk, const char *name) {
   printf("== %s ==\n", name);
@@ -86,6 +86,8 @@ int disassembleInstruction(Chunk *chunk, int offset) {
 
       return offset;
                      }
+    case OP_CLOSE_UPVALUE:
+      return simpleInstruction("OP_CLOSE_UPVALUE", offset);
     case OP_GET_LOCAL:
       return byteInstruction("OP_GET_LOCAL", chunk, offset);
     case OP_SET_LOCAL:

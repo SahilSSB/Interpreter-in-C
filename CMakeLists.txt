@@ -1,18 +1,20 @@
 cmake_minimum_required(VERSION 3.15)
 project(Interpreter-in-C)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_C_STANDARD 99)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(Interpreter-in-C
-  main.c
-  chunk.c
-  memory.c
-  debug.c
-  value.c
-  vm.c
-  compiler.c
-  scanner.c
-  object.c
-  table.c
+  src/main.c
+  src/chunk.c
+  src/memory.c
+  src/debug.c
+  src/value.c
+  src/vm.c
+  src/compiler.c
+  src/scanner.c
+  src/object.c
+  src/table.c
 )
+
+target_include_directories(Interpreter-in-C PRIVATE include)

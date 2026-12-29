@@ -1,11 +1,11 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "common.h"
-#include "memory.h"
-#include "object.h"
-#include "table.h"
-#include "value.h"
+#include "../include/common.h"
+#include "../include/memory.h"
+#include "../include/object.h"
+#include "../include/table.h"
+#include "../include/value.h"
 
 #define MAX_TABLE_LOAD 0.75
 
@@ -121,5 +121,21 @@ ObjString* tableFindString(Table* table, const char* chars, int length, uint32_t
       return entry->key;
     }
       index = (index + 1) % table->capacity;
+  }
+}
+
+void tableRemoveWhite(Table *table) {
+  for (int i = 0; i < table->capacity; i++) {
+    Entry* entry = &table->entries[i];
+    if (entry->key != NULL && !entry->key->obj.isMarked)
+      tableDelete(table, entry->key);
+  }
+}
+
+void markTable(Table *table) {
+  for (int i = 0; i < table->capacity; i++) {
+    Entry* entry = &table->entries[i];
+    markObject((Obj*)entry->key);
+    markValue(entry->value);
   }
 }

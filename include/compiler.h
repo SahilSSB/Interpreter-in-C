@@ -5,5 +5,6 @@
 #include "vm.h"
 
 ObjFunction* compile(const char* soure);
+void markCompilerRoots();
 
 #endif

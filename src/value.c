@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "object.h"
-#include "memory.h"
-#include "value.h"
+#include "../include/object.h"
+#include "../include/memory.h"
+#include "../include/value.h"
 
 void initValueArray(ValueArray *array) {
   array->capacity = 0;

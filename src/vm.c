@@ -4,15 +4,15 @@
 #include <string.h>
 #include <time.h>
 
-#include "chunk.h"
-#include "common.h"
-#include "debug.h"
-#include "table.h"
-#include "value.h"
-#include "vm.h"
-#include "compiler.h"
-#include "object.h"
-#include "memory.h"
+#include "../include/chunk.h"
+#include "../include/common.h"
+#include "../include/debug.h"
+#include "../include/table.h"
+#include "../include/value.h"
+#include "../include/vm.h"
+#include "../include/compiler.h"
+#include "../include/object.h"
+#include "../include/memory.h"
 
 VM vm;
 
@@ -59,6 +59,12 @@ static void defineNative(const char* name, NativeFn function) {
 void initVM() {
   resetStack();
   vm.objects = NULL;
+  vm.bytesAllocated = 0;
+  vm.nextGC = 1024 * 1024;
+
+  vm.grayCount = 0;
+  vm.grayCapacity = 0;
+  vm.grayStack = NULL;
 
   initTable(&vm.globals);
   initTable(&vm.strings);
@@ -159,8 +165,8 @@ static bool isFalsey(Value value) {
 }
 
 static void concatenate() {
-  ObjString* b = AS_STRING(pop());
-  ObjString* a = AS_STRING(pop());
+  ObjString* b = AS_STRING(peek(0));
+  ObjString* a = AS_STRING(peek(1));
 
   int length = a->length + b->length;
   char* chars = ALLOCATE(char, length + 1);
@@ -169,6 +175,8 @@ static void concatenate() {
   chars[length] = '\0';
 
   ObjString* result = takeString(chars, length);
+  pop();
+  pop();
   push(OBJ_VAL(result));
 
 }
