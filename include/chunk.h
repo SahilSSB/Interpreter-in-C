@@ -6,6 +6,7 @@
 #include "value.h"
 
 typedef enum {
+  OP_METHOD, 
   OP_CLASS, 
   OP_CONSTANT,
   OP_NIL,
@@ -13,6 +14,7 @@ typedef enum {
   OP_FALSE,
   OP_POP,
   OP_CALL,
+  OP_INVOKE,
   OP_CLOSURE,
   OP_CLOSE_UPVALUE,
   OP_GET_LOCAL,
